@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ff0080,#7928ca);
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    margin-top:15%;
+}
+
+h1{
+    font-size:50px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{
+    background:#00ff88;
+}
+
+.no{
+    background:#ff4444;
+}
+
+#question,#result{
+    display:none;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-100px;
+    font-size:40px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="welcome">
+    <h1>🎉 Happy Birthday 🎂</h1>
+</div>
+
+<div id="question">
+    <h1>Are you birthday tomorrow? 🤔</h1>
+
+    <button class="yes" onclick="yesClick()">Yes ❤️</button>
+    <button class="no" onclick="noClick()">No 😅</button>
+</div>
+
+<div id="result">
+    <h1>🎊 Advance Happy Birthday! 🎊</h1>
+    <h2>Have a Wonderful Year Ahead ❤️</h2>
+</div>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("question").style.display="block";
+},5000);
+
+function yesClick(){
+    document.getElementById("question").style.display="none";
+    document.getElementById("result").style.display="block";
+}
+
+function noClick(){
+    alert("😄 No Problem! Have a Great Day!");
+}
+
+for(let i=0;i<20;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML="🎈";
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(b);
+}
+
+</script>
+
+</body>
+</html>
